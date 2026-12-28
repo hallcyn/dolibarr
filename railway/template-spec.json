@@ -8,7 +8,7 @@
   "services": {
     "MariaDB": {
       "source": {
-        "image": "mariadb:12.3.3"
+        "image": "mariadb:12.3.4"
       },
       "volume": {
         "mountPath": "/var/lib/mysql"

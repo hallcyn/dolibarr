@@ -104,6 +104,8 @@ def main():
             compose(baseline, 'build', '--pull')
             compose(baseline, 'up', '-d', '--wait', '--wait-timeout', '300')
             healthy()
+            server_version = "mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT); $db=new mysqli(getenv('DOLI_DB_HOST'),getenv('DOLI_DB_USER'),getenv('DOLI_DB_PASSWORD'),getenv('DOLI_DB_NAME')); echo $db->query('SELECT VERSION()')->fetch_row()[0];"
+            assert php(baseline, server_version).startswith(BASELINE.split(':')[1] + '-'), 'Unexpected source server version'
             compose(baseline, 'cp', 'tests/indy/seed.php', 'dolibarr:/tmp/migration-seed.php')
             compose(baseline, 'exec', '--user', 'www-data', '-T', 'dolibarr', 'php', '/tmp/migration-seed.php')
             print(php(baseline, CONCURRENCY), flush=True)
@@ -122,6 +124,7 @@ def main():
             # Compose replaces mounts with the same target; original volumes stay
             # untouched. The target has freshly initialized system tables/users.
             compose(restored, 'up', '-d', '--wait', '--wait-timeout', '180', 'mariadb')
+            assert php(restored, server_version).startswith(target.split(':')[1] + '-'), 'Unexpected target server version'
             empty = php(restored, "mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT); $d=new mysqli(getenv('DOLI_DB_HOST'),getenv('DOLI_DB_USER'),getenv('DOLI_DB_PASSWORD'),getenv('DOLI_DB_NAME')); echo $d->query('SHOW TABLES')->num_rows;")
             assert empty == '0', 'Refusing to import into a nonempty target database'
             with tarfile.open(archive) as backup:

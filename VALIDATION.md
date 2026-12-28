@@ -1,6 +1,6 @@
 # Validation de la livraison
 
-État initial au 17 octobre 2026 ; préparation MariaDB actualisée le 19 octobre 2026.
+État au 17 octobre 2026.
 
 ## Vérifications réalisées
 
@@ -51,8 +51,10 @@ Le workflow GitHub Actions `Verify Dolibarr deployment` est lancé après les mo
 
 Effectuer le déploiement de validation Railway avant de publier le template au catalogue.
 
-## Préparation de MariaDB 12.3.3 LTS
+## Préparation de MariaDB 12.3.4 LTS
 
-La spécification du dépôt et Compose visent désormais `mariadb:12.3.3`. Le relevé du template publié ci-dessus reste historique : aucun service ni template Railway n’a été modifié par cette préparation. Dolibarr reste en 24.0.2.
+La spécification du dépôt et Compose visent désormais `mariadb:12.3.4`. Le relevé du template publié ci-dessus reste historique : aucun service ni template Railway n’a été modifié par cette préparation. Dolibarr reste en 24.0.3.
 
-Le nouveau job `mariadb-migration` vérifie une sauvegarde 11.4.13 puis sa restauration SQL, fichiers et clé dans des volumes neufs en 12.3.3. Voir [le guide et les limites](docs/MARIADB-UPGRADE.md). La validation effective est celle des jobs exécutés sur le commit de la PR ; ne pas réutiliser le succès historique du 17 octobre comme preuve de compatibilité 12.3.
+Le nouveau job `mariadb-migration` vérifie une sauvegarde 11.4.13 puis sa restauration SQL, fichiers et clé dans des volumes neufs en 12.3.4. Voir [le guide et les limites](docs/MARIADB-UPGRADE.md). La validation effective est celle des jobs exécutés sur le commit de la PR ; ne pas réutiliser le succès historique du 17 octobre comme preuve de compatibilité 12.3.
+
+État du 28 décembre 2026 : image 12.3.4 confirmée ; nouvelle CI requise. Les résultats antérieurs sur 12.3.3 ne valident pas ce correctif.

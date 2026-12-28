@@ -22,7 +22,7 @@ Cliquer **Add New → Docker Image**.
 | Champ | Valeur |
 | --- | --- |
 | Nom du service | `MariaDB` |
-| Image | `mariadb:12.3.3` |
+| Image | `mariadb:12.3.4` |
 | Volume | `/var/lib/mysql` |
 | Domaine HTTP | Aucun |
 | TCP Proxy public | Désactivé |
