@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p artifacts/runtime
           docker compose run --rm --no-deps --entrypoint php dolibarr /opt/railway/check-php-security.php | tee artifacts/runtime/php-version.txt
-          docker buildx imagetools inspect dolibarr/dolibarr:24.0.3 > artifacts/runtime/upstream-manifest.txt
+          docker buildx imagetools inspect dolibarr/dolibarr:24.0.4 > artifacts/runtime/upstream-manifest.txt
       - name: PHP and Apache syntax
         run: |
           docker compose run --rm --no-deps --entrypoint bash dolibarr -c 'find /opt/railway /var/www/html/indyinvoice /var/www/html/indylabels /var/www/html/indyreceipts /var/www/html/theme/indy /var/www/html/indyui -name "*.php" -print0 | xargs -0 -n1 php -l; apache2ctl configtest'
@@ -179,11 +179,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Upgrade populated 24.0.2 volumes using the production baseline
+      - name: Upgrade populated 24.0.3 volumes using the production baseline
         run: |
           python3 scripts/setup-local.py
-          git worktree add --detach "$RUNNER_TEMP/dolibarr-before" 0832629ed115e5b29f3efefceffc0afa677f3e80
-          docker build --pull -t dolibarr-before:24.0.2 "$RUNNER_TEMP/dolibarr-before"
+          git worktree add --detach "$RUNNER_TEMP/dolibarr-before" 9ade83391cb6f5f755e8fb6ce38cb911ca048452
+          docker build --pull -t dolibarr-before:24.0.3 "$RUNNER_TEMP/dolibarr-before"
           bash tests/patch-upgrade.sh
       - name: Open existing receipts and download their PDF after the upgrade
         run: |
@@ -201,7 +201,7 @@ jobs:
         if: failure()
         run: |
           docker compose logs --tail=60 dolibarr
-          docker compose run --rm --no-deps --entrypoint sh dolibarr -c 'tail -c 12000 /data/backups/upgrade-24.0.2-to-24.0.3.log' || true
+          docker compose run --rm --no-deps --entrypoint sh dolibarr -c 'tail -c 12000 /data/backups/upgrade-24.0.3-to-24.0.4.log' || true
       - name: Stop disposable test services
         if: always()
         run: docker compose down --volumes

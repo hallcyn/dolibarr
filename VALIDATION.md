@@ -50,3 +50,7 @@ Il a vérifié :
 Le workflow GitHub Actions `Verify Dolibarr deployment` est lancé après les modifications de la branche principale. Son résultat est visible dans [l’onglet Actions](https://github.com/hallcyn/dolibarr/actions).
 
 Effectuer le déploiement de validation Railway avant de publier le template au catalogue.
+
+## Correctif Dolibarr 24.0.4 (28 décembre 2026)
+
+Validation en attente : CI de l’installation neuve, des modules Indy et de la mise à jour 24.0.3 → 24.0.4 sur volumes synthétiques existants. Les résultats historiques ci-dessus ne valident pas ce correctif. MariaDB reste en 11.4 LTS ; aucune intervention Railway.
