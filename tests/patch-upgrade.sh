@@ -6,7 +6,7 @@ override="$RUNNER_TEMP/old-image.yml"
 cat > "$override" <<'YAML'
 services:
   dolibarr:
-    image: dolibarr-before:24.0.2
+    image: dolibarr-before:24.0.3
 YAML
 
 docker compose -f compose.yaml -f "$override" up -d --no-build --wait --wait-timeout 300
@@ -17,7 +17,7 @@ for fixture in tests/indy/seed.php tests/receipts/seed.php; do
 done
 docker compose exec -T dolibarr php /opt/railway/presentation.php
 docker compose exec -T dolibarr sh -ec '
-    test "$DOLI_VERSION" = 24.0.2
+    test "$DOLI_VERSION" = 24.0.3
     echo "attachment from the old installation" > /data/documents/patch-test.txt
     echo "custom volume marker" > /data/custom/patch-test.txt
 '
@@ -37,10 +37,10 @@ docker compose build --pull dolibarr
 docker compose up -d --no-deps --wait --wait-timeout 300 dolibarr
 test "$(docker compose ps -q mariadb)" = "$db_container"
 docker compose exec -T dolibarr sh -ec '
-    set -- /data/backups/upgrade-24.0.2-to-24.0.3.*.tar.gz
+    set -- /data/backups/upgrade-24.0.3-to-24.0.4.*.tar.gz
     test "$#" = 1 && test -s "$1"
-    test "$(tar -xOzf "$1" dolibarr-version.txt)" = 24.0.2
-    test ! -e /data/backups/upgrade-24.0.2-to-24.0.3.in-progress
+    test "$(tar -xOzf "$1" dolibarr-version.txt)" = 24.0.3
+    test ! -e /data/backups/upgrade-24.0.3-to-24.0.4.in-progress
 '
 docker compose exec -T dolibarr php -r '
     define("NOLOGIN", 1); define("NOREQUIREMENU", 1); require "/var/www/html/main.inc.php";
